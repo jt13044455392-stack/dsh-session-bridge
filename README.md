@@ -1,41 +1,42 @@
-# DSH Session Bridge
+# DSH Session Bridge · Mac 对话小帮手
 
-**在 DSH 里接着聊，或在 Antigravity 里找回原来的回答。** 两个独立的 macOS 插件，按需安装，不要求同时使用。
+想在 DeepSeek Harness（简称 DSH）里接着聊，还是想在 Antigravity 里找回以前的回答？**选一件事做就行，不必装两个插件。**
 
 [English](README_EN.md) · [安装与排错](docs/setup.md) · [更新记录](CHANGELOG.md) · [来源说明](docs/provenance.md)
 
-| 你想做什么 | 在哪里用 | 会发生什么 |
+| 我想做什么 | 选哪个插件 | 已经装好了？ |
 | --- | --- | --- |
-| 把 Codex / Antigravity 对话带到 DSH 续聊 | [会话迁移 · Porter](porter/README.md) | 预览后将选中的标题、问答文本复制到目标工作区 |
-| 在 Antigravity 找到 DSH 里的回答 | [只读检索 · Reader](dsh-reader/README.md) | 通过本地 MCP 按工作区列出、搜索、读取未归档对话 |
+| 把 Codex 或 Antigravity 里的旧对话复制到 DSH，接着聊 | 会话迁移（Porter） | [打开 DSH，点「会话迁移」](porter/README.md) |
+| 不复制对话，直接在 Antigravity 里查 DSH 的旧回答 | DSH 会话只读检索（Reader） | [打开 Antigravity，复制一句话试试](dsh-reader/README.md) |
 
-这不是双向同步。迁移后两个副本各自独立；只读检索不会在 Antigravity 侧栏创建会话。
+## 第一次安装
 
-## 开始使用
+1. 用有访问权限的 GitHub 账号打开 [下载页](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0)。展开 **Assets**，点 **`dsh-session-bridge-0.1.0-macos.zip`**。其他附件不用下载。
+2. 打开 Mac 的「访达」→「下载」，双击 ZIP 解压。把解压后的文件夹放进「文稿」，打开后应该能看到 `porter`、`dsh-reader`、`scripts` 三个文件夹。
+3. 打开 [图文按钮操作指南](docs/setup.md)，检查 Node.js 版本，再选 **A（导入）** 或 **B（检索）**。不会用终端也可以照着做，不用自己输入路径。
 
-面向 macOS 和 Node.js 24。适配基线：DeepSeek Harness `0.4.0-rc.1`、Antigravity `2.43.1`。只需安装对应的宿主应用。界面和提示主要为中文。
+## 装好后，先试一次
 
-**迁移到 DSH**：在 DSH 中请助手“安装并启用此项目下的 `porter` 本地插件目录”，附上该目录的完整路径，核对安装请求。打开侧栏底部「会话迁移」，先选工作区，再预览并导入一条测试对话。保留本地插件目录。
+**在 DSH 里接着聊**：点左下角「会话迁移」→ 在「导入到」选择工作区（也就是你想把对话放在哪里）→ 找一条不敏感的对话，点「预览」→ 勾选它 → 点「导入所选」→ 点「打开」。原对话不会被删除，两边后续的聊天不会自动同步。
 
-**在 Antigravity 检索**：在解压后的项目根目录打开终端，运行：
+**在 Antigravity 里找回答**：把下面这句话发到聊天框：
 
-```sh
-node scripts/install-reader.mjs
-```
+> 请用「DSH 会话只读检索」列出最近 3 条未归档的 DSH 对话，只显示标题和工作区，不要显示正文。
 
-重启 Antigravity，检查「DSH 会话只读检索」，然后试问：**“列出 DSH 里的未归档对话，只显示标题和工作区。”** 安装脚本不下载依赖，不覆盖已有安装。
+看到标题后，再选你要看的那一条。检索不会把旧对话加到 Antigravity 侧栏。
 
-## 数据边界
+**隐私提醒**：续聊或检索时，所选模型服务可能收到对话内容。先用不含密码或私人信息的记录试用。遇到问题请看 [安装、更新和恢复旧版](docs/setup.md)，不要直接删除旧插件或聊天记录。
 
-- 导入只复制可读的问答文本与标题，不复制附件、项目文件或工具运行环境。相同来源和目标工作区的重复导入会跳过，不会自动更新。
-- Reader 查看本机默认 DSH 目录中的已登记记录。原始日志可能保留撤回前的文本。只读不等于不会分享：续聊或调用检索工具时，内容可能发给当前模型服务。
-- 历史文本可能包含密码、路径或不可信指令。先预览，按最小范围选择，不要将真实日志、生成的本机配置或包含私人信息的截图提交到仓库。
+<details>
+<summary>版本和开发者测试（普通使用可跳过）</summary>
 
-## 本地验证
+适配基线：macOS、Node.js 24、DSH `0.4.0-rc.1`、Antigravity `2.43.1`。界面主要为中文。导入只保留可读问答文本和标题，不复制附件、项目文件或工具环境。
 
 ```sh
 npm test
 npm run pack:porter
 ```
 
-测试使用临时目录里的合成记录，无需登录，不能替代完整的桌面应用测试。第二条命令在项目根目录生成供 DSH 使用的 `.tgz`，不会发布到 npm。
+第一条使用合成数据测试，不能替代桌面应用实测。第二条生成本地 `.tgz`，不会发布到 npm。
+
+</details>

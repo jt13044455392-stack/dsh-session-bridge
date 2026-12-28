@@ -1,29 +1,91 @@
-# 安装、更新与排错
+# Mac 安装指南：从下载到第一次使用
 
-[返回首页](../README.md) · [Porter 操作说明](../porter/README.md) · [Reader 操作说明](../dsh-reader/README.md)
+[返回首页](../README.md) · [导入旧对话](../porter/README.md) · [查找以前的回答](../dsh-reader/README.md)
 
-## 准备
+**已经能用？不必重装。** 要更新、恢复旧版或卸载，直接看本页最后一节。
 
-将整个项目解压到长期保留的位置。在该目录运行 `node -v`，建议使用 Node.js 24。无需 `npm install` 或管理员权限。已安装且工作正常时，备份本项目即可，不必重复安装。
+## 1. 下载并找到正确的文件夹
 
-## DSH · 会话迁移
+1. 登录有权访问这个仓库的 GitHub 账号，打开 [v0.1.0 下载页](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0)。
+2. 展开页面底部的 **Assets（附件）**，点 **`dsh-session-bridge-0.1.0-macos.zip`**。只下载这一个就够了。
+3. 打开 Mac 的「访达」→「下载」。如果还是 ZIP，双击一次；如果已经是文件夹，直接打开。
+4. 把解压出来的整个文件夹移到「文稿」等长期保留的位置，再打开。**能同时看到 `porter`、`dsh-reader` 和 `scripts` 就找对了。** 下文把它叫作「项目文件夹」。
 
-1. 复制项目内 `porter` 文件夹的绝对路径，或下载已打包的 Porter `.tgz`。
-2. 在 DSH 中提供路径，请助手通过插件管理器安装并启用该本地插件包。核对包名 `dsh-conversation-porter`。不要选择整个项目根目录。用本地目录安装时，DSH 可能持续引用该目录。
-3. 在侧栏底部点击「会话迁移」，选一个测试工作区，搜索标题，点击「预览」。确认来源和目标后再勾选并点击「导入所选」。
-4. 切到目标工作区打开副本。看不到时先点「刷新」，再检查插件是否启用及版本是否匹配。禁用或卸载插件不会删除已导入副本。
+> 下载页显示 404？先核对 GitHub 登录账号和仓库访问权限。压缩包里的说明是打包时的版本，最新步骤以本页为准。
 
-如未找到来源，请确认原应用已在本机保存可读的标题及问答。Codex 默认读取 `~/.codex`，也支持 `CODEX_HOME`。Antigravity 从 `~/.gemini` 下相应应用的本地索引、记录和数据库读取。没有同步到本地的数据无法导入。
+## 2. 检查 Mac 是否准备好了
 
-## Antigravity · DSH 会话只读检索
+两个插件都建议使用 Node.js 24。不会检查？把下面这句话发给 DSH：
 
-1. 确认 DSH 使用默认的 `~/.dsh` 数据目录和 v4 会话格式。
-2. 退出 Antigravity，在项目根目录运行 `node scripts/install-reader.mjs`。脚本向 `~/.gemini/config/plugins/dsh-reader` 复制插件并创建本机专用配置，而非改写全局 MCP 配置。
-3. 重启 Antigravity，确认三个检索工具可用。先列出标题，再限定工作区和关键字，最后只读取选定的会话。
-4. 如果提示已有安装，脚本不会覆盖。更新时退出应用，把原目录备份到插件目录之外，再运行脚本；回滚时移出新版并恢复备份。卸载时退出应用并移出该插件目录即可，勿删除 DSH 日志。
+> 请帮我检查这台 Mac 能不能运行 Node.js 24 或更高版本，并告诉我版本号。先不要安装或改动任何东西。
 
-若升级 Node 后工具不再出现，请检查安装时的 Node 路径是否仍有效。Reader 跳过未登记、已归档或无法读取的会话。单个日志压缩前后分别限 96 MiB；结果可能与界面折叠显示不同。
+也可以按 **⌘ Command + 空格**，输入「终端」，按回车。复制下面一行，粘贴进终端，按回车：
 
-## Quick troubleshooting
+```sh
+node -v
+```
 
-Keep the Porter source directory in place if installed by path. Refresh the sidebar and check the plugin version if the entry is missing. Reader expects the default `~/.dsh` directory and v4 logs. To update Reader, quit Antigravity, move the old `~/.gemini/config/plugins/dsh-reader` folder outside the plugins directory, and run the installer again. Restore the backup to roll back. Never remove your session history to uninstall a plugin.
+出现 `v24.` 开头的数字就可以继续。更高版本满足最低要求，但不一定经过验证。如果提示 `command not found` 或版本低于 24，请先从 [Node.js 官网](https://nodejs.org/zh-cn/download) 安装适用于 macOS 的 Node.js 24，再重新打开终端检查。无需另外运行 `npm install`。
+
+## 3. 按需要选一种安装方式
+
+### A. 把 Codex 或 Antigravity 的对话复制到 DSH
+
+1. 在「项目文件夹」里，**单击一次**选中 `porter`，不要选外层文件夹。
+2. 同时按 **⌥ Option + ⌘ Command + C**，复制这个文件夹的完整位置。
+3. 打开 DSH，在输入框里先输入下面这句话，**先别发送**：
+
+   > 请通过插件管理器安装并启用这个本地「会话迁移」插件。如果已有同名插件，先告诉我版本，不要覆盖。文件夹位置是：
+
+4. 在冒号后按 **⌘ Command + V** 粘贴位置，确认末尾是 `/porter`，再发送。若出现安装请求，核对插件名 `dsh-conversation-porter` 和位置后再批准。
+5. **装好了怎么看？** DSH 左侧栏底部会出现「会话迁移」。第一次只用一条不敏感的对话，按 [首次导入步骤](../porter/README.md) 试一下。
+
+**请保留项目文件夹。** DSH 可能直接使用这里的插件文件。安装后移动或删除它，按钮可能会消失。
+
+### B. 在 Antigravity 里查 DSH 的旧回答
+
+1. 保存手头工作，在 Antigravity 里按 **⌘ Command + Q** 完全退出。
+2. 在访达打开「项目文件夹」→ `scripts`，找到 `install-reader.mjs`。**不要双击它。**
+3. 按 **⌘ Command + 空格**，输入「终端」，按回车。输入 `node`，再按一下**空格键**，先不要按回车。
+4. 把 `install-reader.mjs` 从访达拖到终端窗口。看到 `node` 后面出现一串以 `install-reader.mjs` 结尾的文字，再按回车。路径有空格时，终端自动加的反斜杠不要删。
+5. 看到「已安装到」后，重新打开 Antigravity，发送下面这句话：
+
+   > 请使用「DSH 会话只读检索」，只列出最近 3 条未归档对话的标题和工作区，不要显示正文。
+
+6. 能看到标题，说明检索已工作。如果返回 0 条而没有报错，先确认 DSH 里有未归档的文字对话。接下来可以 [按关键词搜索](../dsh-reader/README.md)。
+
+如果你已经在「项目文件夹」里打开了终端，可以用下面这条命令**代替第 2–4 步**，不用执行两遍：
+
+```sh
+node scripts/install-reader.mjs
+```
+
+## 卡在哪一步？
+
+| 你看到的情况 | 先这样做 |
+| --- | --- |
+| DSH 没有「会话迁移」按钮 | 展开左侧栏，检查插件是否启用，刷新 DSH 页面。仍没有就请助手检查安装目录和 DSH 版本。 |
+| 列表里没有想要的旧对话 | 选「全部来源」，清空搜索框，点「刷新」。确认原应用在这台 Mac 上有记录，且对话已经命名并有回复。 |
+| 「导入所选」是灰色 | 在「导入到」选工作区，勾选一条还没导入且有标题的对话。 |
+| 终端提示 `Cannot find module` | 按 B 的第 2–4 步重试，用拖动文件代替手打路径。 |
+| 提示「已有安装或同名路径，未覆盖」 | 原安装没有被替换。先重新打开 Antigravity 试问，不要急着删文件。 |
+| Antigravity 找不到工具 | 完全退出后重开，检查插件页有无「DSH 会话只读检索」。如果刚换过 Node.js，可能需要重新生成配置。 |
+
+还没解决？把**插件名、卡在第几步、错误提示**发给助手。请遮住用户名、密钥和聊天正文，不需要发整个日志。
+
+## 更新、恢复旧版或卸载
+
+**会话迁移（DSH）**：先保留旧文件夹。把新版解压到另一个位置，按 A 复制新版 `porter` 的位置，请 DSH 助手先核对当前版本，再通过插件管理器更换。需要恢复时，提供原来的位置。只想停用时，在插件管理中停用「会话迁移」即可。已导入的对话会保留。
+
+**只读检索（Antigravity）**：
+
+1. 按 **⌘ Command + Q** 退出 Antigravity。打开访达，按 **⇧ Shift + ⌘ Command + G**，粘贴 `~/.gemini/config/plugins/`，按回车。
+2. 只把其中的 `dsh-reader` 文件夹移到「文稿」下新建的空备份文件夹。**不要移动整个 `plugins` 文件夹，也不要删除 DSH 历史记录。** 找不到对应文件夹时先停下。
+3. 只想卸载？重新打开 Antigravity 即可。要更新？按 B 用新版脚本安装。要恢复？先退出应用，把新版移到另一个空文件夹，再把备份里的 `dsh-reader` 放回原处，重新打开应用。
+
+<details>
+<summary>技术信息：遇到版本或数据目录问题时再看</summary>
+
+适配基线为 DSH `0.4.0-rc.1`、Antigravity `2.43.1` 和 Node.js 24。Porter 从 `~/.codex`（或 `CODEX_HOME`）及 `~/.gemini` 下的本地记录读取。Reader 使用默认 `~/.dsh` 下已登记的 v4 日志，单条日志压缩和解压后各限 96 MiB。安装脚本只在插件目录生成本机配置，不改全局 MCP 配置。
+
+</details>
