@@ -1,0 +1,7 @@
+{
+  "name": "dsh-reader",
+  "displayName": "DSH 会话只读检索",
+  "description": "按工作区列出、搜索或读取本机未归档的 DSH 问答。只读，返回的文本可能发给当前模型。",
+  "version": "0.1.1",
+  "suggestedPrompts": ["请列出我在 DSH 中未归档的会话，只显示标题和工作区。"]
+}

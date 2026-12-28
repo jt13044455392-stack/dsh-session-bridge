@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Conversation importer",
+    "description": "Open 会话迁移 at the foot of the sidebar to preview and import local Codex and Antigravity chats into a workspace. Copies readable text and titles only. Continuing a chat may send that history to the selected model."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "dsh-session-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --check porter/client.js && node --test tests/*.test.mjs",
+    "setup:reader": "node scripts/install-reader.mjs",
+    "pack:porter": "npm pack ./porter --ignore-scripts"
+  }
+}
