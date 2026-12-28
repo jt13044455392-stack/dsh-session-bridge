@@ -11,7 +11,7 @@
 
 ## 第一次安装
 
-1. 用有访问权限的 GitHub 账号打开 [下载页](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0)。展开 **Assets**，点 **`dsh-session-bridge-0.1.0-macos.zip`**。其他附件不用下载。
+1. 打开 [下载页](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0)。展开 **Assets**，点 **`dsh-session-bridge-0.1.0-macos.zip`**。其他附件不用下载。
 2. 打开 Mac 的「访达」→「下载」，双击 ZIP 解压。把解压后的文件夹放进「文稿」，打开后应该能看到 `porter`、`dsh-reader`、`scripts` 三个文件夹。
 3. 打开 [图文按钮操作指南](docs/setup.md)，检查 Node.js 版本，再选 **A（导入）** 或 **B（检索）**。不会用终端也可以照着做，不用自己输入路径。
 

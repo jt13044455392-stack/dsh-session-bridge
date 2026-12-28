@@ -6,7 +6,7 @@
 
 ## 1. 下载并找到正确的文件夹
 
-1. 登录有权访问这个仓库的 GitHub 账号，打开 [v0.1.0 下载页](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0)。
+1. 打开 [v0.1.0 下载页](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0)。
 2. 展开页面底部的 **Assets（附件）**，点 **`dsh-session-bridge-0.1.0-macos.zip`**。只下载这一个就够了。
 3. 打开 Mac 的「访达」→「下载」。如果还是 ZIP，双击一次；如果已经是文件夹，直接打开。
 4. 把解压出来的整个文件夹移到「文稿」等长期保留的位置，再打开。**能同时看到 `porter`、`dsh-reader` 和 `scripts` 就找对了。** 下文把它叫作「项目文件夹」。

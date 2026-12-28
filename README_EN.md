@@ -6,7 +6,7 @@
 
 ## First installation
 
-1. Sign in to GitHub with access to this repository. Open the [download page](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0), expand **Assets**, and click `dsh-session-bridge-0.1.0-macos.zip`.
+1. Open the [download page](https://github.com/jt13044455392-stack/dsh-session-bridge/releases/tag/v0.1.0), expand **Assets**, and click `dsh-session-bridge-0.1.0-macos.zip`.
 2. In Finder, open Downloads. Double-click the ZIP if it has not already expanded. Move the extracted folder to Documents. Open it and check that you see `porter`, `dsh-reader` and `scripts` together.
 3. Press **Command + Space**, type **Terminal**, then press Return. Type `node -v` and press Return. We recommend Node.js 24. If the command is missing or the version is below 24, install [Node.js 24 for macOS](https://nodejs.org/en/download), reopen Terminal and check again.
 
